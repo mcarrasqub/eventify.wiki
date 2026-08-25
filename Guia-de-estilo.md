@@ -1,6 +1,6 @@
 # Guía de estilo de programación
 
-Esta guía responde a la opción **(ii)**: explica cómo se debe usar el "linter" y el formateador escogidos en el proyecto Vue.js, en lugar de inventar un manual de estilo manual. Se optó por esta vía porque el estilo del código no debe depender de la memoria o el criterio individual de cada integrante del equipo: debe estar automatizado y ser imposible de saltar.
+Esta guía responde explica cómo se debe usar el "linter" y el formateador escogido en el proyecto Vue.js, en lugar de inventar un manual de estilo manual. Se optó por esta vía porque el estilo del código no debe depender de la memoria o el criterio individual de cada integrante del equipo: debe estar automatizado y ser imposible de saltar.
 
 Las herramientas escogidas son **Prettier** (formateo) y **ESLint** (calidad de código), el mismo par de herramientas usado y ejecutado en clase sobre el proyecto base.
 
@@ -115,20 +115,4 @@ El equipo sigue siempre el mismo orden, para que el formateo no vuelva a introdu
 ```bash
 npm run lint:fix && npm run format
 ```
-
-> Regla obligatoria: ningún Pull Request se revisa si el pipeline de integración continua (CI) no pasa en verde con `eslint` y `prettier --check` ejecutados sobre el código del PR. Esto no reemplaza la revisión humana; solo garantiza que el revisor invierte su tiempo en la lógica y la arquitectura, no en discutir espacios o comillas.
-
 ---
-
-## 4. Automatización recomendada (opcional pero sugerida)
-
-Para que sea imposible olvidar este flujo, se recomienda instalar un *hook* de pre-commit con `husky` + `lint-staged`, de modo que Prettier y ESLint corran automáticamente sobre los archivos modificados al ejecutar `git commit`, sin depender de que cada persona lo recuerde.
-
-```json
-{
-  "lint-staged": {
-    "*.{ts,vue}": ["eslint --fix", "prettier --write"],
-    "*.{json,md,css}": ["prettier --write"]
-  }
-}
-```
