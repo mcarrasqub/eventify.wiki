@@ -1,3 +1,4 @@
+# Reglas de programación
 
 El objetivo de estas reglas es mantener una estructura de desarrollo consistente, mantenible y fácil de comprender para todos los integrantes del equipo, en el proyecto Vue.js.
 
@@ -76,6 +77,14 @@ export type CreateBookDTO = Omit<BookInterface, 'id'>;
 type Role = 'admin' | 'user' | 'guest';
 ```
 
+### 2.1. Importaciones de tipos
+
+Cuando una importación se utilice únicamente como tipo (una interfaz o un `type`, no un valor en tiempo de ejecución), se debe usar la sintaxis `import type`. Esto deja explícito que ese import no genera código en el bundle final.
+
+```typescript
+import type { BookInterface } from '@/interfaces/BookInterface';
+```
+
 ---
 
 ## 3. Reglas para rutas
@@ -108,6 +117,7 @@ Las vistas representan las diferentes páginas de la aplicación y se almacenan 
 - Una vista deberá enfocarse principalmente en la presentación e interacción con el usuario.
 - La lógica de negocio reutilizable no deberá implementarse directamente en la vista; cuando exista una capa de servicios, la vista debe utilizarla.
 - Si un dominio tiene más de una vista asociada, estas se agrupan en un subdirectorio con el nombre de ese dominio.
+- Los nombres de los archivos de vista deben usar PascalCase y terminar siempre con el sufijo `View` (ejemplo: `HomeView.vue`, `BooksIndexView.vue`), para distinguirlos a simple vista de un componente reutilizable.
 
 ```
 src/views/
@@ -141,6 +151,8 @@ Los componentes deberán desarrollarse utilizando Single File Components (`.vue`
 - Se utilizará `<script setup lang="ts">` (Composition API).
 - La lógica reutilizable o de negocio deberá delegarse a la capa correspondiente (servicios, store), no vivir en el componente.
 - Se utilizará `ref` cuando un dato necesite ser reactivo, y se accede/modifica mediante `.value` dentro del `<script>`.
+- Las `props` y los `emits` que reciba o emita un componente deben estar correctamente tipados.
+- Un componente no deberá acceder directamente a un Store. Si necesita leer o modificar estado compartido, debe hacerlo a través del Service correspondiente (ver sección 7, "Comunicación entre capas").
 
 ```typescript
 const count = ref(0);
@@ -149,7 +161,112 @@ count.value++;
 
 ---
 
-## 6. Reglas para servicios
+## 6. Organización interna del código (comentarios de sección)
+
+Dentro de un mismo archivo (`.vue` o `.ts`) se debe separar visualmente las distintas partes del código mediante comentarios de tipo título, para que cualquier integrante del equipo pueda ubicar rápidamente dónde vive cada cosa. No es obligatorio incluir todas las secciones posibles: solo se agregan los comentarios de las secciones que realmente existan en ese archivo, y no se debe comentar cada línea individual (eso es ruido, no organización).
+
+En un `<script setup>`, cuando corresponda, se sigue un orden similar a:
+
+```vue
+<script setup lang="ts">
+// Imports
+import { computed, ref } from 'vue';
+
+// Props
+const props = defineProps<{ readonly?: boolean }>();
+
+// Variables
+const title = 'Reservas';
+
+// Variables reactivas
+const selectedStatus = ref('all');
+
+// Computed
+const filteredItems = computed(() => {
+  // ...
+});
+
+// Selectores
+const statusOptions = ['all', 'available', 'unavailable'];
+
+// Métodos
+function handleAction(): void {
+  // ...
+}
+</script>
+```
+
+En el `<template>`, los bloques funcionales importantes también se separan con comentarios, no cada elemento individual:
+
+```vue
+<template>
+  <!-- Header -->
+  <header>...</header>
+
+  <!-- Filtros -->
+  <section>...</section>
+
+  <!-- Tabla de resultados -->
+  <section>...</section>
+</template>
+```
+
+```vue
+<!-- No recomendado: comentar cada elemento suelto -->
+<!-- Botón -->
+<button>Guardar</button>
+```
+
+---
+
+## 7. Comunicación entre capas
+
+Por convención del equipo, se establece un único flujo permitido para acceder o modificar datos:
+
+```
+Vista / Componente
+        ↓
+      Service
+        ↓
+       Store
+```
+
+- Solamente los Services podrán comunicarse directamente con los Stores.
+- Las vistas y los componentes no deberán importar ni usar un Store directamente.
+- Toda operación relacionada con datos se solicita a través del Service correspondiente; es el Service quien decide si consulta el Store, el LocalStorage o, en el futuro, una API.
+
+```typescript
+// No recomendado: la vista accede directamente al store
+import { useBookStore } from '@/stores/bookStore';
+
+const bookStore = useBookStore();
+bookStore.removeBook(id);
+```
+
+```typescript
+// Recomendado: la vista pasa por el service
+import { BookService } from '@/services/BookService';
+
+BookService.removeBook(id);
+```
+
+```typescript
+// Dentro del service
+import { useBookStore } from '@/stores/bookStore';
+
+export class BookService {
+  static removeBook(id: number): void {
+    const bookStore = useBookStore();
+    bookStore.removeBook(id);
+  }
+}
+```
+
+Esta regla mantiene ocultas, para las vistas y componentes, tanto la fuente de datos como el mecanismo de estado utilizado, y evita que la misma lógica de acceso a datos se repita en distintas vistas.
+
+---
+
+## 8. Reglas para servicios
 
 La lógica de negocio deberá separarse de las vistas mediante una capa de servicios, almacenada en `src/services/` (por ejemplo, `BookService.ts`).
 
@@ -157,6 +274,8 @@ La lógica de negocio deberá separarse de las vistas mediante una capa de servi
 - Las operaciones de búsqueda, creación, modificación o transformación de datos deberán delegarse a los servicios correspondientes.
 - Los métodos de los servicios deberán tener sus parámetros y retornos correctamente tipados.
 - La lógica reutilizable deberá mantenerse fuera de los componentes y vistas; se evita duplicar lógica entre diferentes vistas.
+- Los Services no deberán contener código visual (HTML, clases de estilos, plantillas).
+- Cada Service se encargará únicamente de las operaciones del dominio que le corresponde.
 
 ```typescript
 export class BookService {
@@ -178,7 +297,34 @@ const book = books.find((b) => b.id === bookId);
 
 ---
 
-## 7. Reglas para el estado compartido (Pinia)
+## 9. CRUD en Services
+
+Las operaciones CRUD (Create, Read, Update, Delete) de una misma entidad deben quedar centralizadas dentro de su Service correspondiente, con nombres de método consistentes en todos los servicios del proyecto:
+
+```
+BookService
+├── getBooks()
+├── getBookById()
+├── createBook()
+├── updateBook()
+└── deleteBook()
+```
+
+```typescript
+export class BookService {
+  static getBooks(): BookInterface[] { /* ... */ }
+  static getBookById(id: number): BookInterface | undefined { /* ... */ }
+  static createBook(book: CreateBookDTO): void { /* ... */ }
+  static updateBook(book: BookInterface): void { /* ... */ }
+  static deleteBook(id: number): void { /* ... */ }
+}
+```
+
+Las operaciones adicionales que no sean estrictamente CRUD pero pertenezcan al mismo dominio (por ejemplo, confirmar o cancelar algo) también se mantienen dentro de ese mismo Service, y no se dispersan en otros archivos.
+
+---
+
+## 10. Reglas para el estado compartido (Pinia)
 
 Los stores deberán almacenarse en `src/stores/`.
 
@@ -186,6 +332,7 @@ Los stores deberán almacenarse en `src/stores/`.
 - Los stores deberán utilizar `defineStore`, bajo el enfoque de **Setup Store**.
 - El estado reactivo deberá manejarse mediante `ref`.
 - Se deberá evitar duplicar el mismo estado en diferentes partes de la aplicación.
+- Los componentes y las vistas no deberán acceder directamente a los stores; deben hacerlo a través del Service correspondiente (ver sección 7, "Comunicación entre capas").
 
 ```typescript
 export const useBookStore = defineStore('book', () => {
@@ -205,39 +352,36 @@ app.mount('#app');
 
 ---
 
-## 8. Reglas para modelos y entidades
+## 11. Utils y funciones de formateo
 
-Los atributos de las clases que representan entidades del dominio deberán ser privados. El acceso desde fuera de la clase se realiza mediante *getters* (y *setters* cuando el dato pueda modificarse), nunca accediendo al atributo directamente.
+Las funciones generales que no pertenezcan directamente a la lógica de negocio, y cuya única responsabilidad sea transformar la presentación de un dato, deberán almacenarse en `src/utils/`.
+
+```
+src/utils/
+├── formatCurrency.ts
+├── formatDate.ts
+└── formatTime.ts
+```
+
+- Los utils deben ser funciones pequeñas y reutilizables.
+- No deberán contener estado global.
+- No deberán contener lógica de negocio ni realizar operaciones CRUD.
+- No deberán acceder a Stores.
+- No se deben repetir estas funciones copiadas dentro de distintos componentes o vistas: se importan desde `utils/`.
 
 ```typescript
-// Evitar
-export class Book {
-  constructor(
-    public id: number,
-    public title: string,
-    public Category: string, // inconsistencia de nombramiento
-  ) {}
-}
-
-// Preferir
-export class Book {
-  constructor(
-    private _id: number,
-    private _title: string,
-    private _category: string,
-  ) {}
-
-  get id(): number { return this._id; }
-  get title(): string { return this._title; }
-  get category(): string { return this._category; }
+export function formatCurrency(value: number): string {
+  return `$${value.toLocaleString()}`;
 }
 ```
 
-Si un método estático de consulta del modelo (por ejemplo, `findById`) crece en complejidad, deberá trasladarse a una clase dedicada (patrón repositorio) en lugar de sobrecargar el modelo.
+```typescript
+import { formatCurrency } from '@/utils/formatCurrency';
+```
 
 ---
 
-## 9. Reglas de configuración y entorno
+## 12. Reglas de configuración y entorno
 
 - Toda variable de entorno (URLs de API, llaves, flags de ambiente) se debe definir en un archivo `.env`, nunca escrita directamente en el código.
 - El archivo `.env` no se sube al repositorio; se documenta su estructura en un `.env.example` sin valores sensibles.
@@ -250,7 +394,7 @@ VITE_API_URL=
 
 ---
 
-## 10. Responsabilidad del código (SRP)
+## 13. Responsabilidad del código (SRP)
 
 Cada archivo, componente, servicio o módulo debe tener una responsabilidad claramente definida. Se deberá buscar aplicar el principio de *Single Responsibility Principle* (SRP):
 
@@ -263,9 +407,14 @@ Cada archivo, componente, servicio o módulo debe tener una responsabilidad clar
 
 No aplica ejemplo de código adicional: esta regla se verifica revisando que cada archivo de las categorías anteriores cumpla únicamente su propia responsabilidad.
 
+Además:
+
+- No se debe dejar código, variables o importaciones sin utilizar.
+- No se deben agregar capas, archivos, helpers o abstracciones adicionales que no sean realmente necesarios para resolver el problema actual.
+
 ---
 
-## 11. Reglas de nombramiento y consistencia
+## 14. Reglas de nombramiento y consistencia
 
 - Los métodos, funciones y variables se nombran en `camelCase` de forma consistente en toda la clase o archivo (evitar mezclar estilos, por ejemplo `Main_Point` junto a `show`).
 - Los atributos de un objeto o modelo inician con minúscula (`category`, no `Category`).
@@ -282,9 +431,43 @@ import { Router } from 'express';
 import { Book } from '../models/Book.js';
 ```
 
+Adicionalmente:
+
+- Los grupos de importaciones de distinto origen (librerías externas, Vue, módulos internos del proyecto, tipos) pueden separarse con una línea en blanco entre grupos para mejorar la lectura, manteniendo el orden alfabético dentro de cada grupo.
+- **Los nombres que el equipo acuerde para un concepto de UI o de dominio se respetan siempre igual, en todo el proyecto, sin usar sinónimos.** Por ejemplo: en este proyecto, todo menú desplegable se llamará siempre **selector** (en variables, props, nombres de componentes, comentarios y documentación), y nunca se alterna con términos como "dropdown", "combo" o "filtro" para referirse a lo mismo. Si el equipo decide cambiar un nombre acordado, se actualiza en todo el proyecto a la vez, no solo en el archivo donde surgió el cambio.
+
+```typescript
+// Evitar mezclar nombres distintos para el mismo concepto
+const statusDropdown = ref('all');
+const categoryFilter = ref('all');
+
+// Preferir un único término acordado por el equipo: "selector"
+const statusSelector = ref('all');
+const categorySelector = ref('all');
+```
+
 ---
 
-## 12. Reglas para código generado mediante IA
+## 15. Antes de integrar código
+
+Antes de realizar un push, cada integrante deberá verificar que:
+
+- El código compila correctamente.
+- No existen errores de ESLint ni diferencias pendientes de Prettier.
+- No existen variables o importaciones sin utilizar.
+- No se utilizó `any` innecesariamente.
+- Las funciones y métodos importantes están correctamente tipados.
+- Las importaciones están organizadas alfabéticamente.
+- Las vistas y componentes no acceden directamente a los Stores.
+- Los CRUD están implementados mediante Services.
+- Los formatters reutilizables están dentro de `utils/`.
+- Los archivos mantienen las secciones organizadas mediante comentarios cuando corresponda.
+- Los nombres de conceptos acordados por el equipo (por ejemplo, "selector") se usaron de forma consistente.
+- El código respeta la responsabilidad de cada capa.
+
+---
+
+## 16. Reglas para código generado mediante IA
 
 Las herramientas de inteligencia artificial pueden utilizarse como apoyo durante el desarrollo. Sin embargo:
 
