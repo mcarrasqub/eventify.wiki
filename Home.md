@@ -15,4 +15,4 @@ Eventify es una plataforma web desarrollada bajo....
 ## [Entregable](./Entregable)
 ## [Guía de estilo de programación](./Guia-de-estilo)
 ## [Reglas de programación](./Reglas-de-programacion)
-
+## [Pantallazos](./Pantallazos)
