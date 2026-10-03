@@ -139,49 +139,7 @@ export type CreateBookDto = Omit&lt;BookInterface, 'id'&gt;;
 <pre><code class="language-ts">if (!book) throw new NotFoundException('Book not found');
 </code></pre>
 <p><strong>Regla propia del equipo (no viene de las diapositivas):</strong> todos los Services extienden de <code>BaseService</code> y cada método ejecuta su lógica dentro de <code>this.execute(...)</code>, que contiene el único <code>try/catch</code>. No se escriben <code>try/catch</code> manuales en los Services.</p>
-<pre><code class="language-ts">// src/common/base.service.ts
-export abstract class BaseService {
-  protected readonly logger: Logger;
 
-  constructor(serviceName: string) {
-    this.logger = new Logger(serviceName);
-  }
-
-  protected async execute&lt;T&gt;(operation: () =&gt; Promise&lt;T&gt;, errorMessage = 'Unexpected error'): Promise&lt;T&gt; {
-    try {
-      return await operation();
-    } catch (error) {
-      if (error instanceof HttpException) throw error; // se relanza tal cual
-      this.logger.error(errorMessage, error instanceof Error ? error.stack : String(error));
-      throw new InternalServerErrorException(errorMessage);
-    }
-  }
-}
-
-// Uso
-async findOne(id: number): Promise&lt;Book&gt; {
-  return this.execute(async () =&gt; {
-    const book = await this.booksRepository.findOneBy({ id });
-    if (!book) throw new NotFoundException('Book not found');
-    return book;
-  });
-}
-
-async create(createBookDto: CreateBookDto): Promise&lt;Book&gt; {
-  return this.execute(async () =&gt; {
-    const book = this.booksRepository.create(createBookDto);
-    return await this.booksRepository.save(book);
-  });
-}
-
-async remove(id: number): Promise&lt;void&gt; {
-  return this.execute(async () =&gt; {
-    const result = await this.booksRepository.delete(id);
-    if (result.affected === 0) throw new NotFoundException('Book not found');
-  });
-}
-</code></pre>
-<p>Las <code>HttpException</code> se relanzan sin cambios (así un 404 no se vuelve 500); lo inesperado se registra y devuelve <code>InternalServerErrorException</code>.</p>
 <hr>
 <h2>9. Estados y enums</h2>
 <p>Los estados repetidos se definen una sola vez con <code>enum</code> o <code>type</code> compartido, no escritos a mano en varios archivos.</p>
