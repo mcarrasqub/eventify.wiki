@@ -200,6 +200,13 @@ await app.listen(process.env.PORT ?? 3000);
 <li><strong><code>deploy.sh</code></strong> exporta <code>VITE_API_BASE_URL</code> y <code>CORS_ORIGIN</code> con la IP pública de la VM y ejecuta <code>docker compose up -d --build</code>.</li>
 </ul>
 <hr>
+<h2>17. Reglas para codigo generado mediante IA<h2>
+<p>Las herramientas de inteligencia artificial pueden utilizarse como apoyo durante el desarrollo. Sin embargo:
+
+El desarrollador debe comprender el código incorporado al proyecto.
+El código generado deberá adaptarse a las reglas definidas por el equipo en este documento y en la Guía de estilo de programación.
+No se deberá incorporar código generado automáticamente que contradiga la arquitectura y los estándares establecidos en el proyecto.
+El objetivo no es únicamente que la aplicación funcione, sino que mantenga los patrones definidos por el equipo.
 <h2>Checklist antes de hacer commit</h2>
 <ul>
 <li>[ ] Pasó formateador y linter.</li>
