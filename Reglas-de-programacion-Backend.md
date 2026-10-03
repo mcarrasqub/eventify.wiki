@@ -13,7 +13,7 @@
 <li><strong>Reutilización:</strong> no duplicar lógica; lo compartido va en un Service, Guard, helper o función reutilizable.</li>
 <li><strong>Consistencia:</strong> mismos nombres, estructura y organización en archivos similares.</li>
 <li><strong>Imports:</strong> ordenados y sin los que no se usen. Los que solo se usan como tipo van con <code>import type</code>.</li>
-<li><strong>Tipado:</strong> las funciones y métodos de la lógica de la aplicación definen el tipo de sus parámetros y de su retorno. Siempre se tipan los elementos del dominio (entidades, DTOs, interfaces, contratos de API).</li>
+<li><strong>Tipado:</strong> las funciones y métodos de la lógica de la aplicación definen el tipo de sus parámetros y de su retorno. Siempre se tipan los elementos del dominio.</li>
 <li>Evitar <code>any</code> cuando se pueda definir el tipo correcto, porque desactiva el chequeo justo donde más se necesita. Solo se usa con razón justificada.</li>
 <li>No hace falta tipar variables locales obvias que TypeScript infiere (<code>const age = 25;</code>).</li>
 </ul>
