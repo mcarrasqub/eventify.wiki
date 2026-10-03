@@ -202,20 +202,20 @@ await app.listen(process.env.PORT ?? 3000);
 <hr>
 <h2>17. Reglas para codigo generado mediante IA<h2>
 <p>Las herramientas de inteligencia artificial pueden utilizarse como apoyo durante el desarrollo. Sin embargo:
-
-El desarrollador debe comprender el código incorporado al proyecto.
-El código generado deberá adaptarse a las reglas definidas por el equipo en este documento y en la Guía de estilo de programación.
-No se deberá incorporar código generado automáticamente que contradiga la arquitectura y los estándares establecidos en el proyecto.
-El objetivo no es únicamente que la aplicación funcione, sino que mantenga los patrones definidos por el equipo.
+<ul>
+<li>El desarrollador debe comprender el código incorporado al proyecto.</li>
+<li>El código generado deberá adaptarse a las reglas definidas por el equipo en este documento y en la Guía de estilo de programación.</li>
+<li>No se deberá incorporar código generado automáticamente que contradiga la arquitectura y los estándares establecidos en el proyecto.</li>
+<li>El objetivo no es únicamente que la aplicación funcione, sino que mantenga los patrones definidos por el equipo.</li>
 <h2>Checklist antes de hacer commit</h2>
 <ul>
-<li>[ ] Pasó formateador y linter.</li>
-<li>[ ] Sin <code>any</code> injustificado ni imports sin usar.</li>
-<li>[ ] Rutas como recursos en plural, con el método HTTP correcto.</li>
-<li>[ ] Controller sin lógica ni repositorios.</li>
-<li>[ ] Service extiende <code>BaseService</code> y todos sus métodos usan <code>execute</code>.</li>
-<li>[ ] Datos del frontend por DTOs; relaciones con <code>Relation&lt;T&gt;</code>; estados en <code>enum</code>.</li>
-<li>[ ] Auth con Guards; CORS en <code>main.ts</code>; migración por cada cambio de BD.</li>
+<li>Pasó formateador y linter.</li>
+<li>Sin <code>any</code> injustificado ni imports sin usar.</li>
+<li>Rutas como recursos en plural, con el método HTTP correcto.</li>
+<li>Controller sin lógica ni repositorios.</li>
+<li>Service extiende <code>BaseService</code> y todos sus métodos usan <code>execute</code>.</li>
+<li>Datos del frontend por DTOs; relaciones con <code>Relation&lt;T&gt;</code>; estados en <code>enum</code>.</li>
+<li>Auth con Guards; CORS en <code>main.ts</code>; migración por cada cambio de BD.</li>
 <li>[ ] URL de la API, puerto y secretos en <code>.env</code> (y <code>.env</code> en <code>.gitignore</code>).</li>
 </ul></body></html><!--EndFragment-->
 </body>
