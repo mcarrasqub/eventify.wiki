@@ -134,11 +134,10 @@ export type CreateBookDto = Omit&lt;BookInterface, 'id'&gt;;
 <li>Tipar con <code>Promise&lt;T&gt;</code> (<code>Promise&lt;Book[]&gt;</code>, <code>Promise&lt;Book | null&gt;</code>). Métodos como <code>findOneBy</code> pueden devolver <code>null</code>: validar siempre ese caso.</li>
 </ul>
 <hr>
-<h2>8. Manejo de errores y <code>BaseService</code></h2>
+<h2>8. Manejo de errores</h2>
 <p>Usar la excepción HTTP de Nest que represente el error: <code>NotFoundException</code>, <code>BadRequestException</code>, <code>UnauthorizedException</code>.</p>
 <pre><code class="language-ts">if (!book) throw new NotFoundException('Book not found');
 </code></pre>
-<p><strong>Regla propia del equipo (no viene de las diapositivas):</strong> todos los Services extienden de <code>BaseService</code> y cada método ejecuta su lógica dentro de <code>this.execute(...)</code>, que contiene el único <code>try/catch</code>. No se escriben <code>try/catch</code> manuales en los Services.</p>
 
 <hr>
 <h2>9. Estados y enums</h2>
