@@ -176,19 +176,15 @@ VITE_API_BASE_URL=http://localhost:3000
 app.setGlobalPrefix('api');
 await app.listen(process.env.PORT ?? 3000);
 </code></pre>
-<hr>
-<h2>13. Migraciones</h2>
-<p>Todo cambio en la estructura de la BD (crear tabla, agregar/quitar columna, cambiar relación, agregar restricción) se hace con <strong>migraciones</strong>, que permanecen en el historial del proyecto para rastrear y reproducir los cambios. Activar el historial de migraciones.</p>
-<hr>
-<h2>14. Flujo completo</h2>
+<h2>13. Flujo completo</h2>
 <pre><code class="language-text">Vue → Servicio frontend → Axios → API REST → Controller → Service (BaseService) → Repositorio TypeORM → BD
 </code></pre>
 <p>Cada capa cumple solo su responsabilidad. En el frontend, Axios se llama desde los Services (no desde los componentes) y las vistas los invocan en <code>onMounted</code>.</p>
 <hr>
-<h2>15. Organización interna del código</h2>
+<h2>14. Organización interna del código</h2>
 <p>Dentro de un archivo se separan las partes con comentarios de título (<code>// Imports</code>, <code>// Constructor</code>, <code>// Métodos</code>), solo las que existan. No se comenta cada línea: eso es ruido, no organización.</p>
 <hr>
-<h2>16. Despliegue</h2>
+<h2>15. Despliegue</h2>
 <ul>
 <li><strong>Una VM</strong> en Google Cloud con <strong>dos contenedores</strong>: <code>frontend</code> y <code>backend</code>.</li>
 <li><strong>Firewall:</strong> permitir HTTP/HTTPS y abrir los puertos <code>3000</code> (backend) y <code>80</code> (frontend).</li>
@@ -199,7 +195,7 @@ await app.listen(process.env.PORT ?? 3000);
 <li><strong><code>deploy.sh</code></strong> exporta <code>VITE_API_BASE_URL</code> y <code>CORS_ORIGIN</code> con la IP pública de la VM y ejecuta <code>docker compose up -d --build</code>.</li>
 </ul>
 <hr>
-<h2>17. Reglas para codigo generado mediante IA</h2>
+<h2>16. Reglas para codigo generado mediante IA</h2>
 <p>Las herramientas de inteligencia artificial pueden utilizarse como apoyo durante el desarrollo. Sin embargo:</p>
 <ul>
 <li>El desarrollador debe comprender el código incorporado al proyecto.</li>
@@ -212,10 +208,9 @@ await app.listen(process.env.PORT ?? 3000);
 <li>Sin <code>any</code> injustificado ni imports sin usar.</li>
 <li>Rutas como recursos en plural, con el método HTTP correcto.</li>
 <li>Controller sin lógica ni repositorios.</li>
-<li>Service extiende <code>BaseService</code> y todos sus métodos usan <code>execute</code>.</li>
 <li>Datos del frontend por DTOs; relaciones con <code>Relation&lt;T&gt;</code>; estados en <code>enum</code>.</li>
-<li>Auth con Guards; CORS en <code>main.ts</code>; migración por cada cambio de BD.</li>
-<li>[ ] URL de la API, puerto y secretos en <code>.env</code> (y <code>.env</code> en <code>.gitignore</code>).</li>
+<li>Auth con Guards; CORS en <code>main.ts</code></li>
+<li>URL de la API, puerto y secretos en <code>.env</code> (y <code>.env</code> en <code>.gitignore</code>).</li>
 </ul></body></html><!--EndFragment-->
 </body>
 </html>
