@@ -93,7 +93,7 @@ PUT | /api/restaurants/:id | Reemplazar completo
 DELETE | /api/restaurants/:id | Eliminar
 
 
-<p>El <code>:id</code> llega como <code>string</code>: convertirlo con <code>Number(id)</code> antes de pasarlo al Service.</p>
+<p>El :id de la URL siempre se recibe con ParseIntPipe y no se convierte a mano con Number(id).  NestJS se encarga de convertir automáticamente la URL a tipo number antes de entrar a la función. y, si mandan algo que no es un número, rechaza la petición con error 400. Así el Service siempre recibe un número válido.</p>
 <hr>
 <h2>5. Entidades y relaciones</h2>
 <p>Una entidad representa una tabla y <strong>solo</strong> contiene columnas, llaves primarias/foráneas y relaciones.</p>
