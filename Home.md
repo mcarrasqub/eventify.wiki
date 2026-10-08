@@ -10,10 +10,10 @@ Esta es la documentación central de Eventify, nuestro proyecto para la asignatu
 - Sofia Gallo de la Rosa
 - Valentina Zapata Grajales
 
-## [Entregable 1](./Entregable-1)
-## [Entregable 2](./Entregable-2)
-## [Guía de estilo Frontend](./Guia-de-estilo-Frontend)
-## [Guía de estilo Backend](./Guia-de-estilo-Backend)
-## [Reglas de programación Frontend](./Reglas-de-programacion-Frontend)
-## [Reglas de programación Backend](./Reglas-de-programacion-Backend)
-## [Pantallazos](./Pantallazos)
+### [Entregable 1](./Entregable-1)
+### [Entregable 2](./Entregable-2)
+### [Guía de estilo Frontend](./Guia-de-estilo-Frontend)
+### [Guía de estilo Backend](./Guia-de-estilo-Backend)
+### [Reglas de programación Frontend](./Reglas-de-programacion-Frontend)
+### [Reglas de programación Backend](./Reglas-de-programacion-Backend)
+### [Pantallazos](./Pantallazos)
