@@ -1,4 +1,4 @@
-# **Guía de Estilo y Calidad de Código**
+# **Guía de Estilo y Calidad de Código (Frontend)**
 
 Para evitar que el estilo del código dependa de criterios individuales, el proyecto automatiza la revisión y el formato utilizando dos herramientas clave: **Prettier** para la apariencia visual y **ESLint** para la calidad técnica.
 
