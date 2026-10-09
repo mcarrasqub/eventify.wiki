@@ -11,7 +11,7 @@ En esta página se desarrollan los puntos 1 y 2 de la “Entrega 1 Parte 2”: e
 
 # 2. Diagrama de arquitectura general
 
-<img width="2000" height="1900" alt="diagrama-general" src="https://github.com/user-attachments/assets/794b35e0-96c6-4739-8929-b9a35f1dd3f8" />
+<img width="1000" height="900" alt="diagrama-general" src="https://github.com/user-attachments/assets/794b35e0-96c6-4739-8929-b9a35f1dd3f8" />
 
 # 3. Diagrama de arquitectura Frontend
 
