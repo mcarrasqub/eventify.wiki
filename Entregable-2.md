@@ -19,4 +19,4 @@ En esta página se desarrollan los puntos 1 y 2 de la “Entrega 1 Parte 2”: e
 
 # 4. Diagrama de arquitectura Backend
 
-
+<img width="1000" height="900" alt="arquitectura_backend" src="https://github.com/user-attachments/assets/af6ef3ac-aa6b-4c2f-aecd-aa4037acf74d" />
