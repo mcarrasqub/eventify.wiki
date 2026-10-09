@@ -15,6 +15,8 @@ En esta página se desarrollan los puntos 1 y 2 de la “Entrega 1 Parte 2”: e
 
 # 3. Diagrama de arquitectura Frontend
 
+<img width="1000" height="900" alt="diagrama-frontend" src="https://github.com/user-attachments/assets/1cda49c7-0bd9-45a6-9368-71da099c4470" />
+
 # 4. Diagrama de arquitectura Backend
 
 
