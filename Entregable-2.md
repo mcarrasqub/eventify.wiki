@@ -11,12 +11,13 @@ En esta página se desarrollan los puntos 1 y 2 de la “Entrega 1 Parte 2”: e
 
 # 2. Diagrama de arquitectura general
 
-<img width="1000" height="900" alt="diagrama-general" src="https://github.com/user-attachments/assets/794b35e0-96c6-4739-8929-b9a35f1dd3f8" />
+<img width="1000" height="900" alt="diagrama-general (1)" src="https://github.com/user-attachments/assets/03b3c7b7-2fea-4957-9241-4c57a3f41677" />
 
 # 3. Diagrama de arquitectura Frontend
 
-<img width="1000" height="900" alt="diagrama-frontend" src="https://github.com/user-attachments/assets/1cda49c7-0bd9-45a6-9368-71da099c4470" />
+<img width="1000" height="900" alt="diagrama-frontend (1)" src="https://github.com/user-attachments/assets/3feaa5c2-ab52-48f5-b272-4735f773e09e" />
 
 # 4. Diagrama de arquitectura Backend
 
-<img width="1000" height="900" alt="arquitectura_backend" src="https://github.com/user-attachments/assets/af6ef3ac-aa6b-4c2f-aecd-aa4037acf74d" />
+<img width="1000" height="900" alt="arquitectura_backend (1)" src="https://github.com/user-attachments/assets/1ce38af2-8c31-4eaa-a633-70366841ecdf" />
+
